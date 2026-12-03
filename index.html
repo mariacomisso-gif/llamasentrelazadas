@@ -2,38 +2,38 @@
 <html lang="es">
 <head>
 <!--
-  LLAMAS ENTRELAZADAS · ficha para el celular (Hiladoras)
+  LLAMAS ENTRELAZADAS · ficha para el celular · Hiladoras (identidad «Punto de cruce»)
   Link para los tags de este proyecto:  https://tusitio.com/llamas-entrelazadas.html
-  Sube este archivo en la misma carpeta que "fotos" (y que index.html de Fibra Nativa).
+  Sube este archivo junto con sus fotos (todo en la misma carpeta del sitio).
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Llamas Entrelazadas · Hiladoras</title>
+<!-- Fuentes de la guía «Punto de cruce». Cherry Swash viene de Google Fonts. Fenway Banner Variable y Helvetica son de Adobe Fonts / del sistema:
+     para usar Fenway pega aquí el <link> de tu proyecto web de Adobe Fonts (fonts.adobe.com → Web projects).
+     Mientras tanto los títulos se ven con Playfair Display y el cuerpo con Helvetica/Arial. -->
+<!-- <link rel="stylesheet" href="https://use.typekit.net/TU_KIT.css"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cherry+Swash&family=Playfair+Display:wght@700&display=swap">
 <style>
+/* Identidad visual «Punto de cruce»: rojo vino, ahuesado y negro, sobre fondo blanco.
+   Títulos: Fenway Banner Variable Bold · Subtítulos: Cherry Swash Regular · Cuerpo: Helvetica Regular / Italic Light. */
 :root {
-  /* Paleta del moodboard (la misma de la proyección) */
-  --crema: #F3EBE3; --focus: #7EC0D0;
-  --f-title: 'Playfair Display', Georgia, serif;
-  --f-text: 'EB Garamond', Georgia, serif;
-  /* Tema por accesorio: lo cambia el script (igual que en la proyección) */
-  --title: #E48B4E; --ink: #2A2630; --ink2: #6B6470; --label: #B9602A; --thread: #E48B4E; --wm: rgba(228,139,78,.15);
+  --vino: #8E2646; --ahuesado: #F8E9DE; --negro: #000000;
+  --f-title: 'Fenway Banner Variable', 'fenway-banner-variable', 'Playfair Display', Georgia, serif;
+  --f-sub: 'Cherry Swash', 'cherry-swash', Georgia, serif;
+  --f-text: Helvetica, 'Helvetica Neue', Arial, sans-serif;
   color-scheme: light;
 }
-body.t-witral   { --title: #86304B; --label: #86304B; --thread: #B34E53; --wm: rgba(179,78,83,.13); }
-body.t-amanopla { --title: #4D3458; --label: #875A87; --thread: #875A87; --wm: rgba(135,90,135,.14); }
-body.t-petroleo { --title: #2B4B5A; --label: #3D6F83; --thread: #3D6F83; --wm: rgba(61,111,131,.14); }
-
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 1.2rem/1.4 var(--f-text); }
+body { margin: 0; background: #fff; color: var(--negro); font: 400 1.0625rem/1.5 var(--f-text); }
 h1, h2, p { margin: 0; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-main { max-width: 30rem; margin: 0 auto; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); position: relative; overflow: hidden; }
+:focus-visible { outline: 3px solid var(--vino); outline-offset: 3px; }
+main { max-width: 30rem; margin: 0 auto; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); overflow: hidden; }
 
 /* Borde de punto cruz */
 .band { padding: 0 1rem; }
@@ -41,42 +41,52 @@ main { max-width: 30rem; margin: 0 auto; padding: env(safe-area-inset-top) 0 env
 .band.top { padding-top: 1rem; } .band.bot { padding-bottom: 1rem; margin-top: 2.5rem; }
 
 /* Portada: óvalo con las fotos del proceso */
-.portada { position: relative; text-align: center; padding: 1.5rem 1.25rem 0; }
-.wm { display: block; width: 34%; height: auto; margin: 0 auto .5rem; color: var(--wm); pointer-events: none; }
-.oval { position: relative; z-index: 1; display: block; margin: 0 auto; width: min(68vw, 19rem); aspect-ratio: 27.6 / 36.5; cursor: pointer; -webkit-tap-highlight-color: transparent;
+.portada { text-align: center; padding: 1.5rem 1.25rem 0; }
+.oval { position: relative; display: block; margin: 0 auto; width: min(68vw, 19rem); aspect-ratio: 27.6 / 36.5; cursor: pointer; -webkit-tap-highlight-color: transparent;
   animation: appear .9s cubic-bezier(.2,.7,.2,1) both; }
-.oval img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease;
+.slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease;
   -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 55%, transparent 100%); }
-.oval img.on { opacity: 1; }
-.oval img.prenda { object-fit: contain; padding: 6%; }
+.slide.on { opacity: 1; }
+.slide.prenda { object-fit: contain; padding: 6%; }
+.dib { position: absolute; inset: 0; display: grid; place-items: center; }
+.dib svg { width: 88%; height: auto; display: block; }
 @keyframes appear { from { opacity: 0; transform: scale(.82); filter: blur(16px); } }   /* la imagen se aclara */
-.nota { position: relative; z-index: 1; font: italic 400 1.05rem/1.3 var(--f-text); color: var(--ink2); min-height: 1.4em; margin-top: .25rem; }
-h1 { position: relative; z-index: 1; font: 800 2.5rem/1.05 var(--f-title); color: var(--title); margin-top: 1rem; animation: rise .7s ease .5s both; }
-.est { position: relative; z-index: 1; font: italic 400 1.15rem/1.3 var(--f-text); color: var(--ink2); margin-top: .4rem; animation: rise .7s ease .65s both; }
+.nota { font: italic 300 1.05rem/1.3 var(--f-text); min-height: 1.4em; margin-top: .25rem; }
+h1 { font: 700 2.4rem/1.08 var(--f-title); color: var(--vino); margin-top: 1rem; animation: rise .7s ease .5s both; }
+.est { font: italic 300 1.1rem/1.3 var(--f-text); margin-top: .4rem; animation: rise .7s ease .65s both; }
 @keyframes rise { from { opacity: 0; transform: translateY(.8rem); } }
 
-/* El hilo: una trenza de dos hebras que se teje al bajar y va trayendo cada bloque */
+/* El hilo: trenza de dos hebras que se teje al bajar y va trayendo cada bloque */
 .hilo { position: relative; margin: 2rem 1.25rem 0; padding-left: 2.6rem; }
 .trenza { position: absolute; left: 0; top: 0; width: 28px; pointer-events: none; overflow: visible; }
-.trenza path { fill: none; stroke: var(--thread); stroke-width: 1.5; stroke-linecap: round; opacity: .85; }
+.trenza path { fill: none; stroke: var(--vino); stroke-width: 1.5; stroke-linecap: round; opacity: .8; }
 .trenza path.h2 { opacity: .7; }
-.trenza circle { fill: var(--thread); stroke: #fff; stroke-width: 4; paint-order: stroke; transform-box: fill-box; transform-origin: center; }
+.trenza circle { fill: var(--vino); stroke: #fff; stroke-width: 4; paint-order: stroke; transform-box: fill-box; transform-origin: center; }
 .js .trenza circle { opacity: 0; }
 .js .trenza circle.on { animation: pop .45s ease forwards; }
 @keyframes pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
 .blk { margin-bottom: 2rem; }
 .js .blk { opacity: 0; transform: translateY(1rem); }
 .js .blk.visto { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
-.st, .label { display: block; font: italic 500 1.2rem/1.25 var(--f-title); color: var(--label); margin-bottom: .35rem; }
-.blk p { font: 400 1.2rem/1.4 var(--f-text); }
+/* Rótulos encasillados: rectángulo vino con texto ahuesado y terminación en punta hacia el hilo */
+.st, .label { display: inline-block; font: 400 1.05rem/1.2 var(--f-sub); color: var(--ahuesado); background: var(--vino); margin-bottom: .55rem;
+  padding: .3rem .8rem .3rem 1.4rem; clip-path: polygon(.7rem 0, 100% 0, 100% 100%, .7rem 100%, 0 50%); }
+.blk p { font: 400 1.0625rem/1.5 var(--f-text); }
+.pending { font-style: italic; font-weight: 300; }
 .tj { display: grid; gap: .8rem; }
-.tj b { display: block; font: 500 1.15rem/1.3 var(--f-title); }
-.tj span { display: block; color: var(--ink2); }
+.tj b { display: block; font: 400 1.05rem/1.3 var(--f-sub); color: var(--vino); }
+.tj span { display: block; font: italic 300 1.0625rem/1.4 var(--f-text); }
 
-.cierre { margin: 1rem 1.25rem 0; text-align: center; color: var(--ink2); }
-.cierre p { font: italic 400 1.1rem/1.35 var(--f-text); }
-.cierre b { display: block; font: 800 1.5rem/1.1 var(--f-title); color: var(--title); margin-bottom: .25rem; font-style: normal; }
+.cierre { margin: 1rem 1.25rem 0; text-align: center; }
+.cierre img { display: block; width: 11rem; height: auto; margin: 0 auto; }
+.cierre .sub { font: 400 1.3rem/1.2 var(--f-sub); color: var(--vino); margin-top: .3rem; }
+.cierre .inv { font: italic 300 1rem/1.35 var(--f-text); margin-top: .8rem; }
+
+/* dibujos de tejido (cuando el grupo aún no tiene fotos) */
+.base { fill: var(--vino); } .knit { fill: url(#knit); }
+.fr { stroke: var(--vino); stroke-width: 2.6; stroke-linecap: round; fill: none; }
+.petal { fill: var(--ahuesado); stroke: rgba(0,0,0,.3); stroke-width: .8; } .pc { fill: var(--vino); }
 
 @media (prefers-reduced-motion: reduce) {
   .oval, h1, .est { animation: none; }
@@ -85,32 +95,73 @@ h1 { position: relative; z-index: 1; font: 800 2.5rem/1.05 var(--f-title); color
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="knit" width="10" height="10" patternUnits="userSpaceOnUse">
+    <path d="M0 2 L5 8 L10 2" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.6"/>
+    <path d="M0 1 L5 7 L10 1" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+  </pattern></defs></svg>
 <main id="app"></main>
 
 <script>
 document.documentElement.classList.add('js');
 /* =========================================================
-   1) CONTENIDO  ← lo que se edita (textos y fotos, igual que en la proyección)
+   1) CONTENIDO  ← lo que se edita (igual que en la proyección)
+   Para sumar una foto del proceso: agrega { src: 'archivo.webp', nota: 'texto corto' } a "proceso"
+   (un video: { video: 'archivo.mp4', nota: '...', dur: segundos }).
    ========================================================= */
 const TIEMPO_IMAGEN = 5;   // segundos que se ve cada foto del proceso
 const ETAPAS = ['Encuentro', 'Hallazgo', 'Diseño y tejido', 'Resultado y devolución'];
-const LLAMAS_ENTRELAZADAS = {
-  tema: 't-petroleo',
-  fotos: [
-    { src: 'collar-proceso-1.webp', nota: 'Bolso tejido con cuadrados de colores' },
-    { src: 'collar-proceso-2.webp', nota: 'Tejido a gancho en hilo jaspeado' },
-    { src: 'collar-prenda.webp', nota: 'Collar', prenda: true }],
-  nombre: 'Collar', grupo: 'Llamas Entrelazadas',
-  estudiantes: ['Matilda Rojas', 'Catalina Echeverría', 'Millaray Iopaso'],
-  tejedoras: [{ n: 'Nancy y Elizabeth', s: 'Explicaron el oficio paso a paso y mostraron su lado más alegre' }],
-  etapas: [
-    'Nancy y Elizabeth las recibieron con cariño y les explicaron el tejido desde su parte más bonita.',
-    'Las generaciones de ahora no tejen, pero quieren experimentar con otros hilos y formas.',
-    'Un cinturón de macramé transformable: cintillo, gargantilla u otros usos, con mucho color.',
-    'Adaptable y llamativo, para que la gente joven lo use todos los días.'],
-  materiales: 'Macramé con distintos hilados.',
-  decisiones: 'Que sea transformable, adaptable y de colores llamativos para el uso diario.',
-  aprendizaje: 'Aprender a tejer, conocer la vida de las tejedoras y descubrir problemas que estaban escondidos.'
+const A = {
+  "nombre": "Collar",
+  "grupo": "Llamas Entrelazadas",
+  "estudiantes": [
+    "Matilda Rojas",
+    "Catalina Echeverría",
+    "Millaray Iopaso"
+  ],
+  "tejedoras": [
+    {
+      "n": "Nancy y Elizabeth",
+      "s": "Explicaron el oficio paso a paso y mostraron su lado más alegre"
+    }
+  ],
+  "etapas": [
+    "Nancy y Elizabeth las recibieron con cariño y les explicaron el tejido desde su parte más bonita.",
+    "Las generaciones de ahora no tejen, pero quieren experimentar con otros hilos y formas.",
+    "Un cinturón de macramé transformable: cintillo, gargantilla u otros usos, con mucho color.",
+    "Adaptable y llamativo, para que la gente joven lo use todos los días."
+  ],
+  "materiales": "Macramé con distintos hilados.",
+  "decisiones": "Que sea transformable, adaptable y de colores llamativos para el uso diario.",
+  "aprendizaje": "Aprender a tejer, conocer la vida de las tejedoras y descubrir problemas que estaban escondidos.",
+  "proceso": [
+    {
+      "nota": "Bolso tejido con cuadrados de colores",
+      "src": "collar-proceso-1.webp"
+    },
+    {
+      "nota": "Tejido a gancho en hilo jaspeado",
+      "src": "collar-proceso-2.webp"
+    },
+    {
+      "nota": "Tejidos con cables y conectores",
+      "src": "collar-proceso-3.webp"
+    },
+    {
+      "nota": "Fichas técnicas del diseño",
+      "src": "collar-proceso-4.webp"
+    },
+    {
+      "nota": "Tejiendo con cables, flores y macramé",
+      "video": "collar-proceso-5.mp4",
+      "dur": 6
+    },
+    {
+      "nota": "El diseño armado sobre el maniquí",
+      "src": "collar-proceso-6.webp"
+    }
+  ],
+  "foto": "collar-prenda.webp"
 };
 
 /* =========================================================
@@ -128,52 +179,75 @@ function borde(el, n) {
   for (let t = 0; t < n; t++) MOTIVO.forEach((fila, y) => [...fila].forEach((c, x) => {
     if (c === '#') r += `<rect x="${(t * ancho + x + 1) * celda}" y="${(y + 1) * celda}" width="${celda - .6}" height="${celda - .6}"/>`;
   }));
-  const id = 'g' + Math.random().toString(36).slice(2, 7), W = n * ancho * celda;
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${(MOTIVO.length + 2) * celda}" fill="url(#${id})" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${W}" y1="0" y2="0"><stop offset="0" stop-color="#E48B4E"/><stop offset=".34" stop-color="#B34E53"/><stop offset=".67" stop-color="#875A87"/><stop offset="1" stop-color="#3D6F83"/></linearGradient></defs>${r}</svg>`;
+  el.innerHTML = `<svg viewBox="0 0 ${n * ancho * celda} ${(MOTIVO.length + 2) * celda}" fill="#8E2646" aria-hidden="true">${r}</svg>`;
 }
 function bordes() { const n = Math.max(4, Math.round(Math.min(innerWidth, 480) / 60)); document.querySelectorAll('.band').forEach(b => borde(b, n)); }
 
-const LOGO = `<svg class="wm" viewBox="0 0 384 410" aria-hidden="true"><g fill="currentColor"><path d="M79 50 L105 50 L197 376 L187 376Z M305 50 L279 50 L187 376 L197 376Z M185 50H199V376L192 392L185 376Z"/><path d="M22 50 C22 34 62 33 118 40 L118 53 C84 49 52 47 38 60 C28 60 22 56 22 50Z M136 52 C136 36 172 36 192 41 C212 36 248 36 248 52 C236 46 214 47 192 53 C170 47 148 46 136 52Z M362 50 C362 34 322 33 266 40 L266 53 C300 49 332 47 346 60 C356 60 362 56 362 50Z"/></g><path d="M72 138 L142 90 M162 134 L224 92 M250 136 L308 94" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>`;
+/* Dibujo de ejemplo para los grupos que todavía no tienen fotos */
+const shape = d => `<path class="base" d="${d}"/><path class="knit" d="${d}"/>`;
+const flower = (x, y, s = 1) => {
+  let p = '';
+  for (let i = 0; i < 5; i++) { const a = i * 72 * Math.PI / 180 - Math.PI / 2; p += `<circle class="petal" cx="${(x + Math.cos(a) * 5 * s).toFixed(1)}" cy="${(y + Math.sin(a) * 5 * s).toFixed(1)}" r="${(4.2 * s).toFixed(1)}"/>`; }
+  return p + `<circle class="pc" cx="${x}" cy="${y}" r="${(2.6 * s).toFixed(1)}"/>`;
+};
+const DIBUJO = () => `<svg viewBox="0 40 160 120" role="img" aria-label="Dibujo de ${esc(A.nombre)}">`
+  + shape('M14 62 L66 56 L72 138 L24 146 Q12 148 11 136 Z') + shape('M146 62 L94 56 L88 138 L136 146 Q148 148 149 136 Z')
+  + '<path class="fr" d="M66 98 Q80 126 94 98"/>' + flower(80, 74, 1.1) + '</svg>';
 
-function pantallaAccesorio(a) {
-  document.title = `${a.grupo} · Hiladoras`;
-  document.body.className = a.tema;
-  const tj = a.tejedoras || [];
+const P = A.proceso.concat(A.foto ? [{ src: A.foto, nota: A.nombre, prenda: true }] : []);
+const pend = '<p class="pending">Por completar con el grupo.</p>';
+const tj = A.tejedoras || [], et = A.etapas || [];
+
+function pantalla() {
+  document.title = `${A.grupo} · Hiladoras`;
   const bloques = [
-    ...ETAPAS.map((n, i) => `<span class="st">0${i + 1} · ${esc(n)}</span><p>${esc(a.etapas[i] || '')}</p>`),
-    `<div class="label">Materiales</div><p>${esc(a.materiales || '')}</p>`,
-    `<div class="label">Decisiones</div><p>${esc(a.decisiones || '')}</p>`,
-    `<div class="label">${tj.length > 1 ? 'Tejedoras' : 'Tejedora'} · habilidad especial</div><div class="tj">${tj.map(w => `<div><b>${esc(w.n)}</b><span>${esc(w.s || '')}</span></div>`).join('')}</div>`,
-    `<div class="label">Lo que se llevaron</div><p>${esc(a.aprendizaje || '')}</p>`
+    ...ETAPAS.map((n, i) => `<span class="st">0${i + 1} · ${esc(n)}</span>${et[i] ? `<p>${esc(et[i])}</p>` : pend}`),
+    `<div class="label">Materiales</div>${A.materiales ? `<p>${esc(A.materiales)}</p>` : pend}`,
+    `<div class="label">Decisiones</div>${A.decisiones ? `<p>${esc(A.decisiones)}</p>` : pend}`,
+    `<div class="label">${tj.length > 1 ? 'Tejedoras' : 'Tejedora'} · habilidad especial</div>${tj.length ? `<div class="tj">${tj.map(w => `<div><b>${esc(w.n)}</b><span>${esc(w.s || '')}</span></div>`).join('')}</div>` : pend}`,
+    `<div class="label">Lo que se llevaron</div>${A.aprendizaje ? `<p>${esc(A.aprendizaje)}</p>` : pend}`
   ];
+  const media = P.length
+    ? P.map((p, i) => p.video
+        ? `<video class="slide${i ? '' : ' on'}" src="${p.video}" muted loop playsinline preload="metadata" aria-label="${esc(p.nota || '')}"></video>`
+        : `<img class="slide${i ? '' : ' on'}${p.prenda ? ' prenda' : ''}" src="${p.src}" alt="${esc(p.nota || '')}">`).join('')
+    : `<div class="dib">${DIBUJO()}</div>`;
   app.innerHTML = `
-    <div class="band top"></div>
+    <div class="band top" aria-hidden="true"></div>
     <header class="portada">
-      <button class="oval" id="oval" type="button" aria-label="Ver la siguiente foto del proceso">
-        ${a.fotos.map((f, i) => `<img class="${i ? '' : 'on'}${f.prenda ? ' prenda' : ''}" src="${f.src}" alt="${esc(f.nota)}" ${i ? 'loading="lazy"' : ''}>`).join('')}
-      </button>
-      <p class="nota" id="nota">${esc(a.fotos[0].nota)}</p>
-      <h1>${esc(a.grupo)}</h1>
-      <p class="est">${a.estudiantes.map(esc).join(' · ')}</p>
+      <button class="oval" id="oval" type="button" aria-label="Ver la siguiente foto del proceso">${media}</button>
+      <p class="nota" id="nota">${esc(P.length ? (P[0].nota || '') : A.nombre)}</p>
+      <h1>${esc(A.grupo)}</h1>
+      <p class="est">${(A.estudiantes || []).map(esc).join(' · ')}</p>
     </header>
-    <section class="hilo" id="hilo" aria-label="La historia de ${esc(a.grupo)}">
+    <section class="hilo" id="hilo" aria-label="La historia de ${esc(A.grupo)}">
       <svg class="trenza" id="trenza" aria-hidden="true"></svg>
       ${bloques.map(b => `<div class="blk">${b}</div>`).join('')}
     </section>
-    <footer class="cierre">${LOGO}<b>Hiladoras</b><p>Acerca el celular a otro accesorio para ver su historia.</p></footer>
-    <div class="band bot"></div>`;
-  bordes();
-  carrusel(a);
-  hilo();
+    <footer class="cierre">
+      <img src="hiladoras.png" alt="Hiladoras"><p class="sub">La colaboración</p>
+      <p class="inv">Acerca el celular a otro accesorio para ver su historia.</p>
+    </footer>
+    <div class="band bot" aria-hidden="true"></div>`;
+  bordes(); carrusel(); hilo();
 }
 
-/* Fotos del proceso: se pasan una tras otra; tocar la foto avanza */
-function carrusel(a) {
-  const sl = [...document.querySelectorAll('#oval img')], nota = $('#nota'); let k = 0, t;
-  const ir = () => { k = (k + 1) % sl.length; sl.forEach((e, i) => e.classList.toggle('on', i === k)); nota.textContent = a.fotos[k].nota; };
-  const arrancar = () => { clearInterval(t); if (!quieto && sl.length > 1) t = setInterval(ir, TIEMPO_IMAGEN * 1000); };
-  $('#oval').addEventListener('click', () => { ir(); arrancar(); });
-  arrancar();
+/* Fotos del proceso: se pasan una tras otra (cada una dura TIEMPO_IMAGEN, o su "dur"); tocar la foto avanza */
+function carrusel() {
+  const sl = [...document.querySelectorAll('#oval .slide')], nota = $('#nota'); if (!sl.length) return;
+  let k = 0, t;
+  const mostrar = n => {
+    k = n; sl.forEach((e, i) => {
+      e.classList.toggle('on', i === k);
+      if (e.tagName === 'VIDEO') { if (i === k) { e.currentTime = 0; e.play().catch(() => {}); } else setTimeout(() => { if (!e.classList.contains('on')) e.pause(); }, 1400); }
+    });
+    nota.textContent = P[k].nota || '';
+  };
+  const seguir = () => { clearTimeout(t); if (quieto || sl.length < 2) return; t = setTimeout(() => { mostrar((k + 1) % sl.length); seguir(); }, (P[k].dur || TIEMPO_IMAGEN) * 1000); };
+  $('#oval').addEventListener('click', () => { if (sl.length > 1) { mostrar((k + 1) % sl.length); seguir(); } });
+  if (sl[0].tagName === 'VIDEO' && !quieto) sl[0].play().catch(() => {});
+  addEventListener('load', () => sl.forEach(e => { if (e.tagName === 'VIDEO') e.preload = 'auto'; }));
+  seguir();
 }
 
 /* Trenza de dos hebras que se cruzan (la que va por debajo se corta un instante), como en la proyección.
@@ -182,10 +256,10 @@ function hilo() {
   const cont = $('#hilo'), svg = $('#trenza'), blks = [...cont.querySelectorAll('.blk')];
   let H = 0, dots = [], cy = [];
   function construir() {
-    H = cont.offsetHeight; const cx = 14, A = 4.5, per = 44, paso = 2;
+    H = cont.offsetHeight; const cx = 14, Am = 4.5, per = 44, paso = 2;
     let a = '', b = '', ca = false, cb = false;
     for (let y = 0; y <= H; y += paso) {
-      const o = A * Math.sin(2 * Math.PI * y / per), k = Math.round(y / (per / 2));
+      const o = Am * Math.sin(2 * Math.PI * y / per), k = Math.round(y / (per / 2));
       const cerca = k > 0 && Math.abs(y - k * per / 2) < paso * 1.6;
       if (cerca && k % 2 === 1) ca = false; else { a += `${ca ? 'L' : 'M'}${(cx + o).toFixed(1)} ${y}`; ca = true; }
       if (cerca && k % 2 === 0) cb = false; else { b += `${cb ? 'L' : 'M'}${(cx - o).toFixed(1)} ${y}`; cb = true; }
@@ -210,7 +284,7 @@ function hilo() {
   construir();
 }
 
-pantallaAccesorio(LLAMAS_ENTRELAZADAS);
+pantalla();
 </script>
 </body>
 </html>
